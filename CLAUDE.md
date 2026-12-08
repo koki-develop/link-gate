@@ -63,3 +63,12 @@ React popup component providing a UI for managing the per-domain allow list stor
 - Prettier configured: no semicolons, double quotes, no trailing commas
 - Import sorting via `@ianvs/prettier-plugin-sort-imports`
 - Path alias: `~*` maps to project root
+
+## Dependency Overrides
+
+Plasmo pins Parcel 2.9.3 and old transitive dependencies, so `pnpm.overrides` in `package.json` raises the ones with security fixes to exact versions. When Dependabot reports a new alert on one of them, raise its override by hand to the fixed version.
+
+- Plasmo's dev-mode manifest handling assumes `content-security-policy-parser` 0.4, while the override installs 0.6, which returns a `Map`. If a `content_security_policy` is ever added to the manifest, `plasmo dev` replaces its `script-src` with Plasmo's default and silently drops the other directives; check the generated dev manifest.
+- The `svelte` override installs Svelte 5 while Plasmo's Svelte transformer expects Svelte 4. The extension has no `.svelte` files; adding one may break the build.
+- `@parcel/reporter-dev-server` cannot be raised: newer versions require Parcel 2.16 and break the build. Its alert only concerns the dev server.
+- `tsup` is overridden to 8.x, which also drops the old `esbuild` 0.18 and `rollup` 3 it pulled in. The `esbuild` override puts it outside tsup 8's `esbuild` range; this is harmless because Plasmo never runs tsup at build time.
