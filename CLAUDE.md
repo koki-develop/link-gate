@@ -71,4 +71,6 @@ Plasmo pins Parcel 2.9.3 and old transitive dependencies, so `pnpm.overrides` in
 - Plasmo's dev-mode manifest handling assumes `content-security-policy-parser` 0.4, while the override installs 0.6, which returns a `Map`. If a `content_security_policy` is ever added to the manifest, `plasmo dev` replaces its `script-src` with Plasmo's default and silently drops the other directives; check the generated dev manifest.
 - The `svelte` override installs Svelte 5 while Plasmo's Svelte transformer expects Svelte 4. The extension has no `.svelte` files; adding one may break the build.
 - `@parcel/reporter-dev-server` cannot be raised: newer versions require Parcel 2.16 and break the build. Its alert only concerns the dev server.
+- The `vue` and `@vue/compiler-sfc` overrides install Vue 3.5 while Plasmo's Vue transformer was written for Vue 3.3. The extension has no `.vue` files; adding one may break the build.
+- `css-what` 8 is ESM-only and is loaded by the CommonJS `css-select` 4 through `require()`, which needs Node.js 20.19 / 22.12 or later; the Node.js version in `mise.toml` satisfies this.
 - `tsup` is overridden to 8.x, which also drops the old `esbuild` 0.18 and `rollup` 3 it pulled in. The `esbuild` override puts it outside tsup 8's `esbuild` range; this is harmless because Plasmo never runs tsup at build time.
