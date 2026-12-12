@@ -36,9 +36,12 @@
   "pnpm": {
     "overrides": {
       "@babel/core@7": "7.29.17",
+      "@vue/compiler-sfc@3": "3.5.47",
       "baseline-browser-mapping@2": "2.11.43",
       "browserslist@4": "4.29.6",
       "content-security-policy-parser@0.4": "0.6.0",
+      "cross-spawn@7": "7.1.2",
+      "css-what@6": "8.1.0",
       "esbuild": "0.28.2",
       "fflate@0.8": "0.8.4",
       "immutable@5": "5.2.1",
@@ -54,6 +57,7 @@
       "svelte@4": "5.60.2",
       "svgo@2": "2.8.4",
       "tsup": "8.5.1",
+      "vue@3": "3.5.47",
       "yaml@1": "1.10.3",
       "yaml@2": "2.9.1"
     }
